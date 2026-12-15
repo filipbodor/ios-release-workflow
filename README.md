@@ -64,7 +64,7 @@ jobs:
       ASC_PRIVATE_KEY: ${{ inputs.mode != 'check' && secrets.ASC_PRIVATE_KEY || '' }}
 ```
 
-Set `runner` to select a GitHub-hosted macOS image. Set `minimum_ios_sdk_major` to check the SDK recorded in the built app before uploading it. These inputs default to `macos-26` and `0`, respectively.
+Set `runner` to select a GitHub-hosted macOS image. Set `minimum_ios_sdk_major` to check the SDK recorded in the built app before uploading it. These inputs default to `macos-26` and `0`, respectively. The `submit-existing` mode uses an Ubuntu runner because it only calls App Store Connect.
 
 Run an unsigned check or explicitly start a release from GitHub CLI.
 
