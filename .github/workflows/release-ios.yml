@@ -102,7 +102,7 @@ jobs:
 
   publish:
     if: inputs.mode != 'check'
-    runs-on: ${{ inputs.runner }}
+    runs-on: ${{ inputs.mode == 'submit-existing' && 'ubuntu-latest' || inputs.runner }}
     timeout-minutes: 50
     environment: ${{ inputs.environment }}
     concurrency:
