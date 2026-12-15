@@ -77,3 +77,27 @@ gh workflow run release-ios.yml --ref main -f mode=release \
 Apple reviews each submission. With automatic release enabled, Apple publishes it after approval. A release run stops after successful submission. If the build was already uploaded, run `submit-existing` with its exact version and build instead of uploading it again. If a version is already in review, use App Store Connect to see its status. [Apple App Review](https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-an-app/)
 
 MIT licensed.
+
+## Retry a hosted runner allocation failure
+
+A separate Linux workflow can retry the publish job once if GitHub cancels it before assigning a hosted runner. Enable it by adding a workflow to your app repository. Pin the reusable workflow to a commit from this repository.
+
+```yaml
+name: Retry iOS runner allocation
+
+on:
+  workflow_run:
+    workflows: [Release iOS]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  actions: write
+  checks: read
+
+jobs:
+  retry:
+    uses: filipbodor/ios-release-workflow/.github/workflows/retry-runner-allocation.yml@REPLACE_WITH_COMMIT_SHA
+```
+
+Set `workflows` to the release workflow's name and `branches` to your default branch. The example uses `release` as the caller job ID so GitHub reports the publish job as `release / publish`. The retry uses the original commit and release inputs. It checks the original attempt's failure annotation and requires an empty job step list before retrying. If a job started and then failed, check its logs to see where it stopped. If Apple received the build, use `submit-existing` with that version and build.
